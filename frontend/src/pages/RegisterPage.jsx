@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../api/axios";
+import { authApi } from "../api/axios";
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ export default function RegisterPage() {
     setError("");
     setSuccess("");
     try {
-      await api.post("/api/auth/register", form);
+      await authApi.post("/auth/register", form);
       setSuccess("Cadastro realizado. Voce sera redirecionado para login.");
       setTimeout(() => navigate("/login"), 900);
     } catch (err) {

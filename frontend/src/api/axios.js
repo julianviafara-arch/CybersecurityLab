@@ -1,7 +1,11 @@
 import axios from "axios";
 
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3001"
+export const authApi = axios.create({
+  baseURL: import.meta.env.VITE_AUTH_API_URL || "http://localhost:3001/api"
+});
+
+export const blogApi = axios.create({
+  baseURL: import.meta.env.VITE_BLOG_API_URL || "http://localhost:3002/api"
 });
 
 let onUnauthorized = null;
@@ -10,22 +14,30 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
 
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401 && onUnauthorized) {
-      onUnauthorized();
+const attachToken = (instance) => {
+  instance.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
     }
-    return Promise.reject(error);
-  }
-);
+    return config;
+  });
+};
 
-export default api;
+attachToken(authApi);
+attachToken(blogApi);
+
+const attachUnauthorizedResponse = (instance) => {
+  instance.interceptors.response.use(
+    (response) => response,
+    (error) => {
+      if (error.response?.status === 401 && onUnauthorized) {
+        onUnauthorized();
+      }
+      return Promise.reject(error);
+    }
+  );
+};
+
+attachUnauthorizedResponse(authApi);
+attachUnauthorizedResponse(blogApi);

@@ -6,12 +6,10 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 
-import authRoutes from "./routes/auth.js";
 import postsRoutes from "./routes/posts.js";
-import adminRoutes from "./routes/admin.js";
 
 const app = express();
-const port = process.env.PORT || 3001;
+const port = process.env.PORT || 3002;
 
 app.use(helmet());
 app.use(
@@ -23,6 +21,10 @@ app.use(
 );
 app.use(express.json());
 
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", service: "blog-api" });
+});
+
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 100,
@@ -33,9 +35,7 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
-app.use("/api/auth", authRoutes);
 app.use("/api/posts", postsRoutes);
-app.use("/api/admin", adminRoutes);
 
 app.get("/", (req, res) => {
   res.json({ message: "API do mini blog em execucao." });

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../api/axios";
+import { blogApi } from "../api/axios";
 
 export default function CreatePostPage() {
   const navigate = useNavigate();
@@ -11,7 +11,7 @@ export default function CreatePostPage() {
     event.preventDefault();
     setError("");
     try {
-      await api.post("/api/posts", form);
+      await blogApi.post("/posts", form);
       navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Erro ao criar post.");

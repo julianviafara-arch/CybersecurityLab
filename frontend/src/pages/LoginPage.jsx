@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../api/axios";
+import { authApi } from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 
 export default function LoginPage() {
@@ -13,7 +13,7 @@ export default function LoginPage() {
     event.preventDefault();
     setError("");
     try {
-      const response = await api.post("/api/auth/login", form);
+      const response = await authApi.post("/auth/login", form);
       login(response.data.token, response.data.user);
       navigate("/");
     } catch (err) {

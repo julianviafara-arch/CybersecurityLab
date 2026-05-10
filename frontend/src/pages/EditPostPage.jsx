@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import api from "../api/axios";
+import { blogApi } from "../api/axios";
 
 export default function EditPostPage() {
   const { id } = useParams();
@@ -11,7 +11,7 @@ export default function EditPostPage() {
   useEffect(() => {
     const loadPost = async () => {
       try {
-        const response = await api.get(`/api/posts/${id}`);
+        const response = await blogApi.get(`/posts/${id}`);
         setForm({
           title: response.data.title,
           content: response.data.content
@@ -27,7 +27,7 @@ export default function EditPostPage() {
     event.preventDefault();
     setError("");
     try {
-      await api.put(`/api/posts/${id}`, form);
+      await blogApi.put(`/posts/${id}`, form);
       navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Erro ao atualizar post.");

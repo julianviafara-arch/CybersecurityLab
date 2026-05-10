@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../api/axios";
+import { authApi, blogApi } from "../api/axios";
 
 export default function AdminPanel() {
   const [users, setUsers] = useState([]);
@@ -11,8 +11,8 @@ export default function AdminPanel() {
     setLoading(true);
     try {
       const [usersResponse, postsResponse] = await Promise.all([
-        api.get("/api/admin/users"),
-        api.get("/api/posts")
+        authApi.get("/admin/users"),
+        blogApi.get("/posts")
       ]);
       setUsers(usersResponse.data);
       setPostsCount(postsResponse.data.length);
@@ -30,7 +30,7 @@ export default function AdminPanel() {
   const toggleRole = async (user) => {
     const nextRole = user.role === "admin" ? "user" : "admin";
     try {
-      await api.put(`/api/admin/users/${user.id}/role`, { role: nextRole });
+      await authApi.put(`/admin/users/${user.id}/role`, { role: nextRole });
       await loadUsers();
     } catch (err) {
       setError(err.response?.data?.message || "Erro ao atualizar role.");

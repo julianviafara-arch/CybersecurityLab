@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/axios";
+import { blogApi } from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 
 function formatDateTime(dateInput) {
@@ -20,7 +20,7 @@ export default function Dashboard() {
   const loadPosts = async () => {
     setLoading(true);
     try {
-      const response = await api.get("/api/posts");
+      const response = await blogApi.get("/posts");
       setPosts(response.data);
     } catch (err) {
       setError(err.response?.data?.message || "Erro ao carregar posts.");
@@ -35,7 +35,7 @@ export default function Dashboard() {
 
   const handleDelete = async (id) => {
     try {
-      await api.delete(`/api/posts/${id}`);
+      await blogApi.delete(`/posts/${id}`);
       await loadPosts();
     } catch (err) {
       setError(err.response?.data?.message || "Erro ao excluir post.");
