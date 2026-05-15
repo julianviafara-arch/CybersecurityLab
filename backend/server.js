@@ -13,7 +13,28 @@ import adminRoutes from "./routes/admin.js";
 const app = express();
 const port = process.env.PORT || 3001;
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc:  ["'self'"],
+        scriptSrc:   ["'self'"],
+        styleSrc:    ["'self'", "'unsafe-inline'"],
+        imgSrc:      ["'self'", "data:"],
+        connectSrc:  ["'self'", "http://localhost:3001"],
+        fontSrc:     ["'self'"],
+        objectSrc:   ["'none'"],
+        frameAncestors: ["'none'"],
+        formAction:  ["'self'"],
+        upgradeInsecureRequests: [],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+    frameguard: { action: 'deny' },
+    noSniff: true,
+    referrerPolicy: { policy: 'no-referrer' },
+  })
+);
 app.use(
   cors({
     origin: "http://localhost:5173",
